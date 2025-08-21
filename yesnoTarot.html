@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Yes/No AI Tarot</title>
+     <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="service.css">
+    <style>
+        .instruction-box {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-align: center;
+            max-width: 500px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        .container .card:not(:first-child){ margin-left: var(--overlap); }
+        .card:hover{
+            transform: translateY(-15px);
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --card-w: 120px;
+                --card-h: 180px;
+                --overlap: 0;
+                --shift: 0;
+            }
+            body { padding: 10px; }
+            h1 { font-size: 1.5em; text-align: center; }
+            .container { padding: 10px; }
+            .card { margin: 5px; }
+            .container .card:not(:first-child){ margin-left: 5px; }
+            .card:hover { transform: none; }
+            .card:hover ~ .card { left: 0; }
+        }
+    </style>s
+</head>
+<body>
+    <h1>Yes/No AI Tarot</h1>
+
+    <div class="instruction-box">
+        <p>1. Think of a clear Yes/No question.</p>
+        <p>2. Choose one card from the deck below.</p>
+    </div>
+
+    <div class="chosen-area" id="chosenArea"></div>
+    <div id="result"></div>
+    <button class="reset-button hidden" id="resetBtn">Think Another Question</button>
+
+    <div class="container" id="tarot">
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/17/a8/3e/17a83e0ba98035c1106f56c9682712a8.jpg" data-name="The Magician">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/20/62/73/2062731f0c210f1d09b788bd1461d266.jpg" data-name="The Empress">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/f8/bb/3c/f8bb3c79dd313b70228e9a59646e539e.jpg" data-name="Strength">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/8e/4d/e6/8e4de6de651d879e83ae5806da61a933.jpg" data-name="The Sun">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/f0/6b/ed/f06bed57871ef5ee5f4358402d4e1fae.jpg" data-name="The World">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/0d/00/5f/0d005f7da12dbf21ab01a35a94738962.jpg" data-name="The Chariot">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/5b/53/24/5b532462c91c5cc70534e5521762f941.jpg" data-name="The Tower">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/26/ca/e8/26cae8c6e21cf4a44613ece5151969b3.jpg" data-name="The Devil">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/1200x/de/e8/52/dee85234dbf8b9186f126dc1d202b9b0.jpg" data-name="Death">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/34/18/af/3418afd6f8e8144e93e8145212935d78.jpg" data-name="Temperance">
+            <img src="tenCard/backCard.jpg">
+        </div>
+    </div>
+
+<script>
+    const cards = document.querySelectorAll('.container .card');
+    const chosenArea = document.getElementById('chosenArea');
+    const resultDiv = document.getElementById('result');
+    const resetButton = document.getElementById('resetBtn');
+    let chosenCard = null;
+    let isReading = false;
+
+    // Interpretations for each card
+    const interpretations = {
+        "The Magician": {
+            yesno: "Yes",
+            message: "The Magician signifies mastery, action, and new beginnings. The answer is <b>YES</b>, you have the skills and resources to manifest your goal."
+        },
+        "The Empress": {
+            yesno: "Maybe",
+            message: "The High Priestess is about intuition and hidden knowledge. The answer is not clear. The answer is <b>MAYBE</b>, you need to trust your intuition and wait for more information to be revealed."
+        },
+        "Strength": {
+            yesno: "Yes",
+            message: "Strength represents inner fortitude and courage. The answer is <b>YES</b>, you have the inner power to overcome challenges and succeed."
+        },
+        "The Sun": {
+            yesno: "Yes",
+            message: "The Sun represents joy, success, and vitality. The answer is a clear and resounding <b>YES</b>. A positive outcome is on its way."
+        },
+        "The World": {
+            yesno: "Yes",
+            message: "The World signifies completion and fulfillment. The answer is a definite <b>YES</b>, as you have reached a point of success and harmony."
+        },
+        "The Chariot": {
+            yesno: "Yes",
+            message: "The Chariot signifies determination and success through willpower. The answer is <b>YES</b>, and victory will be yours if you stay focused."
+        },
+        "The Tower": {
+            yesno: "No",
+            message: "The Tower represents sudden and unavoidable change. The answer is <b>NO</b>. This is a sign that the current path is not stable and a fundamental change is necessary."
+        },
+        "The Devil": {
+            yesno: "No",
+            message: "The Devil points to a sense of bondage or addiction. The answer is <b>NO</b>. The current situation is trapping you, and you need to break free."
+        },
+        "Death": {
+            yesno: "No",
+            message: "Death signifies an end and a major transformation. The answer is <b>NO</b>, as the situation is ending, but this is paving the way for a new, positive beginning."
+        },
+        "Temperance": {
+            yesno: "Yes",
+            message: "Temperance represents balance and harmony. The answer is <b>YES</b>, but only if you approach the situation with patience and moderation."
+        }
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            if (isReading || chosenCard) return;
+
+            isReading = true;
+            chosenCard = card;
+            
+            // Create a new spread card in the chosen area
+            const spread = document.createElement('div');
+            spread.classList.add('spread-card');
+            spread.innerHTML = `
+                <div class="card-inner">
+                    <div class="face front"><img src="${card.dataset.front}" alt="Tarot back"></div>
+                    <div class="face back"><img src="${card.dataset.back}" alt="${card.dataset.name}"></div>
+                </div>
+            `;
+            chosenArea.appendChild(spread);
+            
+            // Hide the original card from the carousel
+            card.style.display = 'none';
+
+            setTimeout(() => {
+                spread.classList.add('is-flipped');
+            }, 500);
+
+            setTimeout(() => {
+                const cardName = chosenCard.dataset.name;
+                const cardData = interpretations[cardName];
+                
+                resultDiv.innerHTML = `
+                    <div class="result-text">
+                        You drew: <b>${cardName}</b>.<br><br>
+                        The answer is <b>${cardData.yesno.toUpperCase()}</b>.
+                        <br><br>
+                        ${cardData.message}
+                    </div>
+                `;
+                resetButton.classList.remove('hidden'); 
+            }, 1800);
+        });
+    });
+
+    resetButton.addEventListener('click', () => {
+        if (chosenCard) {
+            chosenCard.style.display = ''; 
+        }
+        chosenArea.innerHTML = ''; 
+        resultDiv.innerHTML = ''; 
+        chosenCard = null; 
+        isReading = false; 
+        resetButton.classList.add('hidden'); 
+    });
+</script>
+</body>
+</html>

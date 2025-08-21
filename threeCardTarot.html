@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tarot Card Choosing</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="service.css">
+    <style>
+        .container .card:not(:first-child){ margin-left: var(--overlap); }
+        .card:hover{
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --card-w: 120px;
+                --card-h: 180px;
+                --overlap: 0;
+                --shift: 0;
+            }
+            body { padding: 10px; }
+            h1 { font-size: 1.5em; text-align: center; }
+            .container { padding: 10px; }
+            .card {
+                margin: 5px; 
+                animation: none; /* Disable pulse on mobile */
+            }
+            .container .card:not(:first-child){
+                margin-left: 5px;
+            }
+            .card:hover { transform: none; }
+            .card:hover ~ .card { left: 0; }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Three Cards Tarot </h1>
+
+    <div class="chosen-area" id="chosenArea"></div>
+    <div id="result"></div>
+    <button class="reset-button hidden" id="resetBtn">Choose Again</button>
+
+    <div class="container" id="tarot">
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/17/a8/3e/17a83e0ba98035c1106f56c9682712a8.jpg" data-name="The Magician">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/20/62/73/2062731f0c210f1d09b788bd1461d266.jpg" data-name="The Empress">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/f8/bb/3c/f8bb3c79dd313b70228e9a59646e539e.jpg" data-name="Strength">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/8e/4d/e6/8e4de6de651d879e83ae5806da61a933.jpg" data-name="The Sun">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/f0/6b/ed/f06bed57871ef5ee5f4358402d4e1fae.jpg" data-name="The World">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/0d/00/5f/0d005f7da12dbf21ab01a35a94738962.jpg" data-name="The Chariot">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/5b/53/24/5b532462c91c5cc70534e5521762f941.jpg" data-name="The Tower">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/26/ca/e8/26cae8c6e21cf4a44613ece5151969b3.jpg" data-name="The Devil">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/1200x/de/e8/52/dee85234dbf8b9186f126dc1d202b9b0.jpg" data-name="Death">
+            <img src="tenCard/backCard.jpg">
+        </div>
+        <div class="card" data-front="https://i.pinimg.com/736x/8d/b5/35/8db5358431cc7b35c73063d497ae5716.jpg" data-back="https://i.pinimg.com/736x/34/18/af/3418afd6f8e8144e93e8145212935d78.jpg" data-name="Temperance">
+            <img src="tenCard/backCard.jpg">
+        </div>
+    </div>
+
+<script>
+    const cards = document.querySelectorAll('.container .card');
+    const chosenArea = document.getElementById('chosenArea');
+    const resultDiv = document.getElementById('result');
+    const tarotContainer = document.getElementById('tarot');
+    const resetButton = document.getElementById('resetBtn');
+    let chosen = [];
+    let isReading = false;
+
+    // Interpretations for the three chosen cards
+    const interpretations = {
+        "The Magician": "Your abilities and will power are strong, you are ready to manifest your goals.",
+        "The Empress": "Trust your intuition and inner wisdom; hidden knowledge will be revealed to you.",
+        "Strength": "You have the courage and compassion to face any challenge with grace and inner fortitude.",
+        "The Sun": "A period of joy, success, and vitality is ahead. You are shining your light brightly.",
+        "The World": "You have reached a point of completion and fulfillment. A new cycle is beginning.",
+        "The Chariot": "Move forward with confidence and determination. You have control over your path.",
+        "The Tower": "Expect sudden change and upheaval. This is a necessary breakdown for a new beginning.",
+        "The Devil": "You may feel bound by material desires or unhealthy habits. Acknowledge and free yourself.",
+        "Death": "This card signifies an end, but also a profound transformation. Embrace a new chapter.",
+        "Temperance": "Harmony and balance are key. Your patience and moderation will lead to success."
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            if (chosen.length >= 3 || chosen.includes(card) || isReading) return;
+
+            chosen.push(card);
+            
+            // Create a new spread card in the chosen area
+            const spread = document.createElement('div');
+            spread.classList.add('spread-card');
+            spread.innerHTML = `
+                <div class="card-inner">
+                    <div class="face front"><img src="${card.dataset.front}" alt="Tarot back"></div>
+                    <div class="face back"><img src="${card.dataset.back}" alt="${card.dataset.name}"></div>
+                </div>
+            `;
+            chosenArea.appendChild(spread);
+            
+            // Hide the original card from the carousel
+            card.style.display = 'none';
+
+            if (chosen.length === 3) {
+                isReading = true;
+                const spreadCards = document.querySelectorAll('.spread-card');
+                
+                spreadCards.forEach((sc, i) => {
+                    setTimeout(() => sc.classList.add('is-flipped'), i * 1200);
+                });
+
+                setTimeout(() => {
+                    const cardNames = chosen.map(c => c.dataset.name);
+                    const combinedInterpretation = cardNames.map(name => interpretations[name]).join(' ');
+                    
+                    resultDiv.innerHTML = `
+                        <div class="result-text">
+                            You drew: <b>${cardNames[0]}</b>, <b>${cardNames[1]}</b>, and <b>${cardNames[2]}</b>.
+                            <br><br>
+                            ${combinedInterpretation}
+                        </div>
+                    `;
+                    resetButton.classList.remove('hidden'); // Show the reset button
+                }, spreadCards.length * 1200 + 1500);
+            }
+        });
+    });
+
+    // Reset function
+    resetButton.addEventListener('click', () => {
+        chosen.forEach(card => {
+            card.style.display = ''; 
+        });
+        chosenArea.innerHTML = ''; 
+        resultDiv.innerHTML = ''; 
+        chosen = []; 
+        isReading = false; 
+        resetButton.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

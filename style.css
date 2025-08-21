@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0b0c2a;
+    color: #e0f7fa;
+}
+/* Sections */
+section {
+    padding: 60px 20px;
+    text-align: center;
+} 
+ section h1, section h2, #about h1{
+    font-family: 'Cinzel Decorative', serif;
+    color: #00e6ff;
+    text-shadow: 0 0 12px #00ffff;
+    margin-bottom: 20px;
+} 
+
+/* Navigation Bar */
+/* Default Desktop Menu */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(0, 40, 50, 0.85);
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+nav .logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8em;
+    color: #00e6ff;
+    text-shadow: 0 0 10px #00e6ff;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+nav a {
+    color: #e0f7fa;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    color: #00e6ff;
+    text-shadow: 0 0 8px #00e6ff;
+}
+
+/* Hamburger Icon (Hidden on Desktop) */
+.menu-toggle {
+    display: none;
+    font-size: 1.8em;
+    color: #00e6ff;
+    cursor: pointer;
+}
+/* Home section */
+#home {
+    height: 100vh;
+}
+#home h1 {
+    font-size: 3rem;
+    margin-bottom: 3rem;
+}
+
+/* Services  */
+#services h1 {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.cards-carousel {
+  padding: 20px 10rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
+  place-items: center;
+}
+
+.card {
+  width: 300px;
+  height: 450px;
+  background: rgba(26, 27, 28, 0.8);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid #00e6ff;
+  text-align: center;
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 12px rgba(0, 230, 255, 0.3);
+}
+.card h2 {
+  font-size: 1.5rem;
+}
+.card-image {
+  max-width: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  margin: 0 auto;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card:hover .card-image {
+  box-shadow: 0 0 20px rgba(13, 107, 202, 0.7);
+}
+
+.card h2 {
+  margin-top: 12px;
+}
+
+/* Zodiac Section Styles */
+#zodiac {
+  color: #fff;
+  text-align: center;
+  padding: 60px 5rem;
+}
+
+.zodiac-header h3 {
+  color: #89c9ff;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.zodiac-header h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.zodiac-header p {
+  color: #bfc6d1;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  /* grid-template-rows: repeat(2, auto); */
+  gap: 20px;
+  justify-content: center;
+}
+
+.zodiac-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zodiac-card img {
+  max-width: 90px;
+  margin-bottom: 5px;
+  margin: 0 auto;
+}
+
+.zodiac-card .zodiac-img{
+    height: 6rem;
+}
+
+.zodiac-card h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.zodiac-card p {
+  color: #bfc6d1;
+}
+
+.zodiac-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px rgba(137, 201, 255, 0.5);
+}
+.zodiac-card .time{
+    
+    padding: 30px 0;
+}
+
+
+/* Cool Form */
+.form-container {
+    background: rgba(0, 50, 60, 0.9);
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0, 230, 255, 0.6);
+}
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #00e6ff;
+    background: rgba(0, 60, 70, 0.8);
+    color: #e0f7fa;
+}
+.form-buttons button {
+    width: 48%;
+    padding: 10px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #00e6ff, #0088aa);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.form-buttons button:hover {
+    box-shadow: 0 0 12px #00ffff;
+}
+
+
+/*About Team Member */
+.profile-card:hover .profile-image {
+  transform: scale(1.05);
+}
+
+.profile-card:hover .profile-name {
+  color: #00e6ff;
+  text-shadow: 0 0 10px #00e6ff;
+}
+
+.social-icons {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.profile-card:hover .social-icons {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sample img {
+  max-width: 100%;
+  height: auto;
+}
+.icon {
+  font-size: 1.5rem;
+}
+
+/* Match Game */
+
+.glass-bg {
+            background-color: rgba(255, 255, 255, 0.08); /* Slightly darker glass effect */
+            backdrop-filter: blur(15px); /* Stronger blur */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15); /* More visible border */
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+        }
+        .glowing-text {
+            text-shadow: 0 0 10px #00c2ff, 0 0 20px #00c2ff, 0 0 30px #00c2ff;
+        }
+        .glowing-button {
+            background: linear-gradient(45deg, #00bfff, #0080ff);
+            border: none;
+            box-shadow: 0 0 15px #00c2ff, 0 0 25px #00c2ff;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .glowing-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 5px 20px #00c2ff, 0 10px 30px #00c2ff;
+        }
+        .glowing-button:active {
+            transform: translateY(1px);
+        }
+        .result-box {
+            background-color: rgba(255, 255, 255, 0.12); /* Slightly darker and more prominent */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.25);
+        }
+        .glowing-score {
+             text-shadow: 0 0 8px #00c2ff, 0 0 16px #00c2ff, 0 0 24px #00c2ff;
+        }
+
+        /* Pulsing animation for a subtle, dynamic effect */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px #00c2ff;
+            }
+            50% {
+                box-shadow: 0 0 25px #00c2ff;
+            }
+            100% {
+                box-shadow: 0 0 10px #00c2ff;
+            }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        /* Responsive styling for image placeholders */
+        .zodiac-image {
+            width: 100%;
+            height: auto;
+            max-width: 128px;
+            border-radius: 9999px;
+            border: 3px solid #00c2ff;
+            box-shadow: 0 0 15px #00c2ff;
+            transition: transform 0.4s ease-in-out;
+        }
+        .zodiac-image:hover {
+            transform: scale(1.1);
+        }
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .main-container {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .main-container > div {
+                flex: 1;
+            }
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5rem 1.5rem;
+        }
+
+@media (max-width: 768px) {
+    /* Hide the menu links by default */
+    nav #nav-links li a{
+        display: none;
+        color: red;
+        flex-direction: column;
+        background: rgba(0, 40, 50, 0.95);
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 200px;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 230, 255, 0.5);
+    }
+   
+    nav #nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* float */
+
+.float {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}

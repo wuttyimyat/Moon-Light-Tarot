@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tarot by Moonlight</title>
+    <!-- Font design -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Fontawesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- external css -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Tailwind css -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo">🌙 Moonlight Tarot</div>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#matchGame">Match Game</a></li>
+        <li><a href="#zodiac">Zodiac</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+
+    </nav>
+    <!-- Home / Sign In / Sign Up -->
+    <section id="home">
+      <h1>Welcome to Moonlight Tarot Reading</h1>
+      <div class="form-container">
+        <h2>Join Us</h2>
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <div class="form-buttons">
+          <button onclick="signUp()">Sign Up</button>
+          <button onclick="signIn()">Sign In</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Section-->
+    <section id="services">
+      <h1>Our Tarot Readings</h1>
+      <div class="cards-carousel">
+        <div class="card relative group bg-white/10 p-4 rounded-2xl shadow-lg text-center w-[300px]">
+          <h2 class="text-lg font-bold mb-2">Daily Tarot</h2>
+          <div class="card-image float">
+            <img src="Gallery2/service1.png" alt="Health Tarot" class="mx-auto rounded-lg" />
+          </div>
+  
+          <div class="absolute inset-x-0 bottom-4 flex justify-center opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"> 
+            <a href="dailyTarot.html" class="px-5 py-2.5 bg-[#00e6ff] text-black font-semibold rounded-xl shadow-lg transform hover:scale-105 hover:bg-cyan-400 transition">Click</a>
+          </div>
+        </div>
+
+        <div class="card relative group bg-white/10 p-4 rounded-2xl shadow-lg text-center w-[300px]">
+          <h2 class="text-lg font-bold mb-2">Three Card Tarot</h2>
+          <div class="card-image float">
+            <img src="Gallery2/service2.png" alt="Health Tarot" class="mx-auto rounded-lg" />
+          </div>
+  
+          <div class="absolute inset-x-0 bottom-4 flex justify-center opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"> 
+            <a href="threeCardTarot.html" class="px-5 py-2.5 bg-[#00e6ff] text-black font-semibold rounded-xl shadow-lg transform hover:scale-105 hover:bg-cyan-400 transition">Click</a>
+          </div>
+        </div>
+        
+        <div class="card relative group bg-white/10 p-4 rounded-2xl shadow-lg text-center w-[300px]">
+          <h2 class="text-lg font-bold mb-2"> Yes/No Tarot </h2>
+          <div class="card-image float">
+            <img src="Gallery2/service3.png" alt="Health Tarot" class="mx-auto rounded-lg" />
+          </div>
+  
+          <div class="absolute inset-x-0 bottom-4 flex justify-center opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"> 
+            <a href="yesnoTarot.html" class="px-5 py-2.5 bg-[#00e6ff] text-black font-semibold rounded-xl shadow-lg transform hover:scale-105 hover:bg-cyan-400 transition">Click</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility Match Section-->
+    <section
+      id="matchGame"
+      class="text-gray-100 min-h-screen flex items-center justify-center p-4"
+    >
+      <div
+        class="glass-bg p-8 md:p-12 rounded-2xl shadow-xl max-w-6xl w-full text-center"
+      >
+        <h1
+          class="text-4xl md:text-5xl font-bold text-white mb-6 md:mb-8 tracking-wide"
+        >
+          Compatibility Match
+        </h1>
+
+        <div
+          class="main-container flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 mb-8 md:mb-0"
+        >
+          <div
+            class="flex flex-col md:flex-row justify-center items-center md:items-start gap-4 md:gap-8 mb-8 md:mb-0"
+          >
+            <div class="flex flex-col items-center flex-1">
+              <span class="text-xl font-semibold mb-4 text-white">You</span>
+              <img
+                id="your-zodiac-img"
+                src=""
+                alt="Your Zodiac"
+                class="zodiac-image mb-4"
+              />
+
+              <input
+                type="text"
+                id="your-name-input"
+                placeholder="Enter your name"
+                class="w-full p-3 text-lg rounded-xl bg-gray-800 text-white border-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300 mb-4"
+              />
+              <div class="relative w-full">
+                <select
+                  id="your-sign"
+                  class="w-full p-3 text-lg rounded-xl bg-gray-800 text-white border-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300"
+                >
+                  <option value="">Select...</option>
+                  <option value="Aries">🐏 Aries</option>
+                  <option value="Taurus">🐂 Taurus</option>
+                  <option value="Gemini">👯 Gemini</option>
+                  <option value="Cancer">🦀 Cancer</option>
+                  <option value="Leo">🦁 Leo</option>
+                  <option value="Virgo">🌾 Virgo</option>
+                  <option value="Libra">⚖️ Libra</option>
+                  <option value="Scorpio">🦂 Scorpio</option>
+                  <option value="Sagittarius">🏹 Sagittarius</option>
+                  <option value="Capricorn">🐐 Capricorn</option>
+                  <option value="Aquarius">🏺 Aquarius</option>
+                  <option value="Pisces">🐟 Pisces</option>
+                </select>
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400"
+                >
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center flex-1">
+              <span class="text-xl font-semibold mb-4 text-white"
+                >Your Partner</span
+              >
+              <img
+                id="partner-zodiac-img"
+                src=""
+                alt="Partner's Zodiac"
+                class="zodiac-image mb-4"
+              />
+
+              <input
+                type="text"
+                id="partner-name-input"
+                placeholder="Enter partner's name"
+                class="w-full p-3 text-lg rounded-xl bg-gray-800 text-white border-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300 mb-4"
+              />
+              <div class="relative w-full">
+                <select
+                  id="partner-sign"
+                  class="w-full p-3 text-lg rounded-xl bg-gray-800 text-white border-none focus:ring-2 focus:ring-cyan-500 transition-all duration-300"
+                >
+                  <option value="">Select...</option>
+                  <option value="Aries">🐏 Aries</option>
+                  <option value="Taurus">🐂 Taurus</option>
+                  <option value="Gemini">👯 Gemini</option>
+                  <option value="Cancer">🦀 Cancer</option>
+                  <option value="Leo">🦁 Leo</option>
+                  <option value="Virgo">🌾 Virgo</option>
+                  <option value="Libra">⚖️ Libra</option>
+                  <option value="Scorpio">🦂 Scorpio</option>
+                  <option value="Sagittarius">🏹 Sagittarius</option>
+                  <option value="Capricorn">🐐 Capricorn</option>
+                  <option value="Aquarius">🏺 Aquarius</option>
+                  <option value="Pisces">🐟 Pisces</option>
+                </select>
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400"
+                >
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="result-area"
+            class="mt-8 md:mt-0 transition-all duration-500 ease-in-out md:flex-1 flex flex-col justify-between h-full"
+          >
+            <div
+              class="result-box p-6 rounded-xl flex-grow flex flex-col justify-center"
+            >
+              <div
+                id="compatibility-title"
+                class="text-lg font-bold text-white mb-2"
+              >
+                Your Compatibility Score:-
+              </div>
+              <div
+                id="score-display"
+                class="text-5xl md:text-6xl font-extrabold text-white mb-4 glowing-text"
+              >
+                --
+              </div>
+              <div
+                id="message-display"
+                class="text-sm md:text-base text-gray-200"
+              >
+                Select your signs and calculate your match!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-8 md:mt-4">
+          <button
+            id="calculate-btn"
+            class="w-full md:w-auto px-8 py-3 text-white text-lg font-bold rounded-full glowing-button active:scale-95"
+          >
+            Calculate Match
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="info-modal"
+        class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 hidden z-50"
+      >
+        <div
+          class="glass-bg p-8 rounded-2xl max-w-xl w-full text-left relative max-h-[90vh] overflow-y-auto"
+        >
+          <button
+            id="close-modal-btn"
+            class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300"
+          >
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+          <h2 class="text-3xl font-bold mb-4 text-white glowing-text">
+            Zodiac Signs and Elements
+          </h2>
+          <div class="space-y-6 text-gray-200">
+            <p>
+              Astrology divides the zodiac signs into four elements, which play
+              a major role in compatibility. Generally, signs of the same
+              element or complementary elements are most compatible.
+            </p>
+
+            <h3 class="text-xl font-semibold text-red-400 glowing-text">
+              Fire Signs (�): Aries, Leo, Sagittarius
+            </h3>
+            <p>
+              Passionate, dynamic, and temperamental. Fire signs are adventurous
+              and energetic. They get along well with Air signs, which fuel
+              their fire, and other Fire signs.
+            </p>
+
+            <h3 class="text-xl font-semibold text-green-400 glowing-text">
+              Earth Signs (🌿): Taurus, Virgo, Capricorn
+            </h3>
+            <p>
+              Grounded, practical, and stable. Earth signs are reliable and
+              sensual. They are very compatible with Water signs, which nourish
+              the earth, and other Earth signs.
+            </p>
+
+            <h3 class="text-xl font-semibold text-blue-400 glowing-text">
+              Air Signs (💨): Gemini, Libra, Aquarius
+            </h3>
+            <p>
+              Intellectual, communicative, and social. Air signs are thinkers
+              who love new ideas. They pair well with Fire signs, which they
+              help to spark, and other Air signs.
+            </p>
+
+            <h3 class="text-xl font-semibold text-teal-400 glowing-text">
+              Water Signs (💧): Cancer, Scorpio, Pisces
+            </h3>
+            <p>
+              Emotional, intuitive, and sensitive. Water signs are deeply
+              feeling and empathetic. They have the strongest bond with Earth
+              signs, which help to contain and channel their emotions, and other
+              Water signs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zodiac Section-->
+    <section id="zodiac">
+      <h2>Zodiac Signs</h2>
+
+      <div class="zodiac-header">
+        <h1>Know Yourself Through Your Sign</h1>
+        <p>
+          "Your star sign is a mirror reflecting the unique light within you
+          understanding it helps you discover who you truly are."
+        </p>
+      </div>
+
+      <div class="zodiac-grid">
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Aries.png" alt="Aries" />
+          </div>
+          <div class="time">
+            <h2>Aries</h2>
+            <p>Mar 21 - Apr 19</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Taurus.png" alt="Taurus" />
+          </div>
+          <div class="time">
+            <h2>Taurus</h2>
+            <p>Apr 20 - May 20</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/gemini.png" alt="Gemini" />
+          </div>
+          <div class="time">
+            <h2>Gemini</h2>
+            <p>May 21 - Jun 20</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Cancer.png" alt="Cancer" />
+          </div>
+          <div class="time">
+            <h2>Cancer</h2>
+            <p>Jun 21 - Jul 22</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Leo.png" alt="Leo" />
+          </div>
+          <div class="time">
+            <h2>Leo</h2>
+            <p>Jul 23 - Aug 22</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Virgo.png" alt="Virgo" />
+          </div>
+          <div class="time">
+            <h2>Virgo</h2>
+            <p>Aug 23 - Sep 22</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Libra.png" alt="Libra" />
+          </div>
+          <div class="time">
+            <h2>Libra</h2>
+            <p>Sep 23 - Oct 22</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Scorpio.png" alt="Scorpio" />
+          </div>
+          <div class="time">
+            <h2>Scorpio</h2>
+            <p>Oct 23 - Nov 21</p>
+          </div>
+        </div>
+
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Sagittarius.png" alt="Sagittarius" />
+          </div>
+          <div class="time">
+            <h2>Sagittarius</h2>
+            <p>Nov 22 - Dec 21</p>
+          </div>
+        </div>
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Capricorn.png" alt="Capricorn" />
+          </div>
+          <div class="time">
+            <h2>Capricorn</h2>
+            <p>Dec 22 - Jan 19</p>
+          </div>
+        </div>
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Aquarius.png" alt="Aquarius" />
+          </div>
+          <div class="time">
+            <h2>Aquarius</h2>
+            <p>Jan 20 - Feb 18</p>
+          </div>
+        </div>
+        <div class="zodiac-card">
+          <div class="zodiac-img">
+            <img src="Gallery/Pisces.png" alt="Pisces" />
+          </div>
+          <div class="time">
+            <h2>Pisces</h2>
+            <p>Feb 19 - Mar 20</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--About Team Members Section -->
+    <div id="about"class="text-white min-h-screen flex items-center justify-center p-8" >
+      <div class="container rounded-2xl p-12 text-center max-w-8xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-bold mb-12">Our Team Members</h1>
+        <div class="flex flex-wrap justify-center gap-12 mt-20">
+          <div
+            class="profile-card flex flex-col items-center w-full sm:w-1/2 md:w-1/3 lg:w-1/4"
+          >
+            <div
+              class="relative w-48 h-48 mb-6 overflow-hidden rounded-full transform transition-transform duration-300 profile-image"
+            >
+              <img
+                src="TeamMemGallery/mem1.png"
+                alt="Whitney Francis"
+                class="absolute inset-0 w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h2
+              class="text-2xl font-bold transition-colors duration-300 profile-name"
+            >
+              Wutt Yi Myat
+            </h2>
+            <p class="text-gray-400">Leader</p>
+            <div class="social-icons flex space-x-4">
+              <div class="icon">
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="profile-card flex flex-col items-center w-full sm:w-1/2 md:w-1/3 lg:w-1/4"
+          >
+            <div
+              class="relative w-48 h-48 mb-6 overflow-hidden rounded-full transform transition-transform duration-300 profile-image"
+            >
+              <img
+                src="TeamMemGallery/mem2.png"
+                alt="Whitney Francis"
+                class="absolute inset-0 w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h2
+              class="text-2xl font-bold transition-colors duration-300 profile-name"
+            >
+              Noo Noo Aung
+            </h2>
+            <div class="social-icons flex space-x-4">
+              <div class="icon">
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="profile-card flex flex-col items-center w-full sm:w-1/2 md:w-1/3 lg:w-1/4"
+          >
+            <div
+              class="relative w-48 h-48 mb-6 overflow-hidden rounded-full transform transition-transform duration-300 profile-image"
+            >
+              <img
+                src="TeamMemGallery/mem3.png"
+                alt="Whitney Francis"
+                class="absolute inset-0 w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h2
+              class="text-2xl font-bold transition-colors duration-300 profile-name"
+            >
+              May Myat Noe Khin
+            </h2>
+            <div class="social-icons flex space-x-4">
+              <div class="icon">
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="profile-card flex flex-col items-center w-full sm:w-1/2 md:w-1/3 lg:w-1/4"
+          >
+            <div
+              class="relative w-48 h-48 mb-6 overflow-hidden rounded-full transform transition-transform duration-300 profile-image"
+            >
+              <img
+                src=""
+                alt="Whitney Francis"
+                class="absolute inset-0 w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h2
+              class="text-2xl font-bold transition-colors duration-300 profile-name"
+            >
+              Min Thu Htet
+            </h2>
+            <div class="social-icons flex space-x-4">
+              <div class="icon">
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="profile-card flex flex-col items-center w-full sm:w-1/2 md:w-1/3 lg:w-1/4"
+          >
+            <div
+              class="relative w-48 h-48 mb-6 overflow-hidden rounded-full transform transition-transform duration-300 profile-image"
+            >
+              <img
+                src=""
+                alt="Whitney Francis"
+                class="absolute inset-0 w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h2
+              class="text-2xl font-bold transition-colors duration-300 profile-name"
+            >
+              Lamin Htun
+            </h2>
+            <div class="social-icons flex space-x-4">
+              <div class="icon">
+                <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
